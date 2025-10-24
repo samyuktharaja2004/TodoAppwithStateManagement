@@ -1,0 +1,42 @@
+import { useState, useEffect, useRef } from "react";
+
+
+const Navbar = () => {
+  const [dropdown, setDropdown] = useState(false);
+  console.log(dropdown);
+  const ref = useRef();
+  console.log(ref);
+  useEffect(() => {
+    const handler = (event) => {
+      if (dropdown && ref.current && !ref.current.contains(event.target)) {
+        setDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => {
+      // Cleanup the event listener
+      document.removeEventListener("mousedown", handler);
+    };
+  }, [dropdown]);
+
+  return (
+    <nav>
+      <ul>
+        <li ref={ref}>Home</li>
+        <li ref={ref}>About</li>
+        <li ref={ref}>
+          <button onClick={() => setDropdown((prev) => !prev)}>
+            Services <span>&#8595;</span>
+          </button>
+          {dropdown && (
+            <ul>
+              <li ref={ref}>Design</li>
+              <li ref={ref}>Development</li>
+            </ul>
+          )}
+        </li>
+      </ul>
+    </nav>
+  );
+};
+export default Navbar;
